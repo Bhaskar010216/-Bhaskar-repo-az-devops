@@ -2,8 +2,7 @@ trigger: none
 pool:
   name: "A11"
 variables:
-  sourcepath: $(Build.SourcesDirectory)
-  targetpath: $(Build.ArtifactStagingDirectory)
+    - group: variable-B11-13sep
 stages:
   - stage: dev
     displayName: 'dev'
