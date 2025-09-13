@@ -1,45 +1,28 @@
 trigger: none
 
 pool:
-  name: 'math_group'
+  name: 'A11'
+
+variables:
+- group: math_group
 
 steps:
 - task: PowerShell@2
-  displayName: "Simple Arithmetic Operation"
+  displayName: "Arithmetic Operations from Variable Group"
   inputs:
-    targetType: 'inline'
+    targetType: inline
     script: |
-      $a = 15
-      $b = 5
+      $a = $(a)
+      $b = $(b)
 
       $sum = $a + $b
       $diff = $a - $b
       $product = $a * $b
       $division = $a / $b
 
-      # Print results to log
       Write-Host "a = $a"
       Write-Host "b = $b"
-      Write-Host "Sum = $sum"
-      Write-Host "Difference = $diff"
-      Write-Host "Product = $product"
-      Write-Host "Division = $division"
-
-      # Save results into a file in current folder
-      $output = @"
-      a = $a
-      b = $b
-      Sum = $sum
-      Difference = $diff
-      Product = $product
-      Division = $division
-      "@
-
-      $output | Out-File -FilePath results.txt -Encoding utf8
-
-- task: PublishBuildArtifacts@1
-  displayName: "Publish Arithmetic Results"
-  inputs:
-    PathtoPublish: 'results.txt'
-    ArtifactName: 'math-results'
-    publishLocation: 'Container'
+      Write-Host "sum = $sum"
+      Write-Host "diff = $diff"
+      Write-Host "product = $product"
+      Write-Host "division = $division"
