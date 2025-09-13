@@ -1,6 +1,6 @@
 trigger: none
 pool:
-  -name: "A11"
+  name: "A11"
 stages:
   - stage: main
     displayName: 'main'
