@@ -6,6 +6,7 @@ variables:
 stages:
   - stage: dev
     displayName: 'dev'
+    environment: Dev
     jobs:
      - job: copy
        steps:
