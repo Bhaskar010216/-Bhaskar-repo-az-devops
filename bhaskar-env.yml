@@ -10,9 +10,9 @@ stages:
   - stage: dev
     displayName: 'dev'
     jobs:
-      - deployment: deploy_to_dev       # Use deployment instead of job
+      - deployment: deploy_to_dev     
         displayName: 'Deploy to Dev'
-        environment: Dev                # Valid placement of environment
+        environment: Dev               
         strategy:
           runOnce:
             deploy:
