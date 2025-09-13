@@ -1,7 +1,7 @@
 trigger: none
 
 variables:
-- group: mathgroup
+- group: math_group
 
 pool:
   name: 'A11' 
