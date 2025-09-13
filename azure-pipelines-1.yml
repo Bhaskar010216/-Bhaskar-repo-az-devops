@@ -13,8 +13,8 @@ stages:
           - task: CopyFiles@2
             displayName: 'copy file task'
             inputs:
-              sourcefolder: $(Build.SourceDirectory)
-              targetfolder: $(Build.ArtifactStagingDirectory)
+              SourceFolder: $(Build.SourcesDirectory)
+              TargetFolder: $(Build.ArtifactStagingDirectory)
 
           - task: publishbuildartifacts@1
             displayName: 'publish artifact'
