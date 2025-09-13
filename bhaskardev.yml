@@ -1,8 +1,6 @@
 trigger: none
 pool:
   name: "A11"
-variables:
-    - group: variable-B11-13sep
 stages:
   - stage: dev
     displayName: 'dev'
