@@ -1,26 +1,33 @@
 trigger: none
+
 pool:
   name: "A11"
+
 variables:
   - group: variable-B11-13sep
+
 stages:
   - stage: dev
     displayName: 'dev'
-    environment: Dev
     jobs:
-     - job: copy
-       steps:
-         - checkout: self
-           fetchDepth: 1
-        
-         - task: CopyFiles@2
-           displayName: 'copy a file'
-           inputs:
-             SourceFolder: $(sourcepath)
-             TargetFolder: $(targetpath)
+      - deployment: deploy_to_dev       # Use deployment instead of job
+        displayName: 'Deploy to Dev'
+        environment: Dev                # Valid placement of environment
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                  fetchDepth: 1
 
-         - task: publishbuildartifacts@1
-           displayName: 'publish the artifact'
-           inputs:
-             pathtopublish: $(targetpath)
-             artifactname: batch11
+                - task: CopyFiles@2
+                  displayName: 'Copy a file'
+                  inputs:
+                    SourceFolder: $(sourcepath)
+                    TargetFolder: $(targetpath)
+
+                - task: PublishBuildArtifacts@1
+                  displayName: 'Publish the artifact'
+                  inputs:
+                    pathtopublish: $(targetpath)
+                    artifactname: batch11
