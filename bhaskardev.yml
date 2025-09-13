@@ -1,0 +1,26 @@
+trigger: none
+pool:
+  name: "A11"
+variables:
+  sourcepath: $(Build.SourcesDirectory)
+  targetpath: $(Build.ArtifactStagingDirectory)
+stages:
+  - stage: dev
+    displayName: 'dev'
+    jobs:
+     - job: copy
+       steps:
+         - checkout: self
+           fetchDepth: 1
+        
+         - task: CopyFiles@2
+           displayName: 'copy a file'
+           inputs:
+             SourceFolder: $(sourcepath)
+             TargetFolder: $(targetpath)
+
+         - task: publishbuildartifacts@1
+           displayName: 'publish the artifact'
+           inputs:
+             pathtopublish: $(targetpath)
+             artifactname: batch11
