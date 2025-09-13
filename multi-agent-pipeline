@@ -1,0 +1,60 @@
+trigger: none
+pool:
+  name: "A11"
+
+variables:
+  sourcepath: $(Build.SourcesDirectory)
+  targetpath: $(Build.ArtifactStagingDirectory)
+
+stages:
+  - stage: main
+    displayName: 'main'
+    jobs:
+      # Job 1 on agent raj
+      - job: copy_on_raj
+        displayName: "Copy files on agent raj"
+        pool:
+          name: "A11"
+          demands:
+            - agent.name -equals raj
+        steps:
+          - checkout: self
+            fetchDepth: 1
+          
+          - task: CopyFiles@2
+            displayName: 'Copy files (raj)'
+            inputs:
+              SourceFolder: $(sourcepath)
+              TargetFolder: $(targetpath)
+
+          - task: PublishBuildArtifacts@1
+            displayName: 'Publish artifact (raj)'
+            inputs:
+              PathtoPublish: $(targetpath)
+              ArtifactName: batch11-raj
+
+      # Job 2 on agent raj1
+      - job: copy_on_raj1
+        displayName: "Copy files on agent raj1"
+        pool:
+          name: "A11"
+          demands:
+            - agent.name -equals raj1
+        steps:
+          - checkout: self
+            fetchDepth: 1
+          
+          - task: CopyFiles@2
+            displayName: 'Copy files (raj1)'
+            inputs:
+              SourceFolder: $(sourcepath)
+              TargetFolder: $(targetpath)
+
+          - task: PublishBuildArtifacts@1
+            displayName: 'Publish artifact (raj1)'
+            inputs:
+              PathtoPublish: $(targetpath)
+              ArtifactName: batch11-raj1
+
+
+          
