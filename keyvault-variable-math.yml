@@ -4,7 +4,7 @@ pool:
   name: 'A11'
 
 variables:
-- group: bhaskar-key
+- group: Raj-variable-group
 
 steps:
 - task: PowerShell@2
