@@ -1,0 +1,28 @@
+trigger: none
+
+pool:
+  name: 'A11'
+
+variables:
+- group: bhaskar-key
+
+steps:
+- task: PowerShell@2
+  displayName: "Arithmetic Operations from Variable Group"
+  inputs:
+    targetType: inline
+    script: |
+      $a = $(a)
+      $b = $(b)
+
+      $sum = $a + $b
+      $diff = $a - $b
+      $product = $a * $b
+      $division = $a / $b
+
+      Write-Host "a = $a"
+      Write-Host "b = $b"
+      Write-Host "sum = $sum"
+      Write-Host "diff = $diff"
+      Write-Host "product = $product"
+      Write-Host "division = $division"
