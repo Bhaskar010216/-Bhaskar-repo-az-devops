@@ -4,7 +4,7 @@ pool:
   name: A11
 
 steps:
--
+
 - task: AzureFileCopy@6
   inputs:
     SourcePath: 'Shell_Script-2.8.docx'
