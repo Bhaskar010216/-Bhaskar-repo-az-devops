@@ -10,3 +10,13 @@ terraform {
 provider "azurerm" {
   features {}
 }
+
+terraform {
+  backend "azurerm" {
+    resource_group_name  = "storage-bhaskar"
+    storage_account_name = "devbhaskar"
+    container_name       = "container1"
+    key                  = "raj-storage.tfstate"
+  }
+}
+
