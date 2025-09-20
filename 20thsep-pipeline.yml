@@ -26,8 +26,8 @@ stages:
             scriptType: bash
             scriptLocation: inlineScript
             inlineScript: |
-              az acr login --name bhaskarcontainerregistry
-              docker build --target cleanup -t $bhaskarcontainerregistry.azurecr.io/$(imageNameCleanup):latest .
+              az acr login --name $(registryName)
+              docker build --target cleanup -t $(registryName).azurecr.io/$(imageNameCleanup):latest .
               docker push $(registryName).azurecr.io/$(imageNameCleanup):latest
               docker build --target create -t $(registryName).azurecr.io/$(imageNameCreate):latest .
               docker push $(registryName).azurecr.io/$(imageNameCreate):latest
@@ -40,7 +40,7 @@ stages:
       steps:
         - task: AzureCLI@2
           inputs:
-            azureSubscription: '<Your-Azure-Service-Connection>'
+            azureSubscription: '78c8e033-d7c9-4fbd-9e14-093072a5948c'
             scriptType: bash
             scriptLocation: inlineScript
             inlineScript: |
